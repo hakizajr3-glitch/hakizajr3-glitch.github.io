@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · LocalFlow Front Desk</title>
+<style>
+:root{--cream:#f4efe6;--ink:#1c2b21;--green:#1f4d36;--gold:#c9a227;--paper:#fffdf8}
+*{margin:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:var(--cream);color:var(--ink);padding:24px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{color:var(--green)}
+.login{max-width:380px;margin:80px auto;background:var(--paper);border:1px solid #e2d9c8;border-radius:16px;padding:28px;text-align:center}
+.login input{width:100%;padding:11px;margin:8px 0;border:1px solid #d8cfbd;border-radius:8px;font-size:15px}
+.login button{width:100%;padding:12px;border:0;background:var(--green);color:#fff;border-radius:8px;font-family:Helvetica,Arial,sans-serif;font-size:15px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+.stat{background:var(--paper);border:1px solid #e2d9c8;border-radius:14px;padding:18px}
+.stat b{font-size:30px;color:var(--green)}
+.stat p{font-size:13px;color:#6b6353}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden}
+th{background:#e9e2d2;text-align:left;padding:10px 12px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1px}
+td{padding:10px 12px;border-top:1px solid #efe8d9;font-size:14px}
+.hint{font-size:12px;color:#8a8271;margin-top:10px}
+</style></head><body><div id="gate" class="login"><h1>LocalFlow</h1><p>Demo client login</p>
+<input id="u" placeholder="username"><input id="p" type="password" placeholder="password"><button onclick="enter()">Log in</button>
+<p class="hint">demo / localflow2026</p></div>
+<div id="app" class="wrap" style="display:none">
+<p><a href="/">← LocalFlow</a></p><h1>Front Desk dashboard</h1>
+<div class="stats"><div class="stat"><b>47</b><p>leads captured this month</p></div><div class="stat"><b>19</b><p>jobs booked</p></div><div class="stat"><b>28</b><p>missed calls recovered</p></div><div class="stat"><b>$4,180</b><p>est. booked revenue</p></div></div>
+<h2 style="font-size:18px;margin:18px 0 8px;color:var(--green)">Captured leads</h2>
+<table><thead><tr><th>Name</th><th>Phone</th><th>Source</th><th>What they need</th><th>Captured</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script>
+const leads=[["Marcus Webb","(816) 555-0142","Missed call","Kitchen faucet leak","Dec 25, 9:12 AM"],["Dana Okafor","(913) 555-0198","Chat widget","Two braids + trim","Dec 25, 8:41 AM"],["Ray Delgado","(816) 555-0177","Missed call","AC not cooling","Dec 24, 6:55 PM"],["Priya Nair","(913) 555-0166","Landing page","Family photos, Sat","Dec 24, 3:20 PM"],["Troy Bell","(816) 555-0131","Chat widget","Estimate: fence repair","Dec 24, 11:03 AM"],["Sasha Kim","(913) 555-0155","Missed call","Walk-in availability","Dec 23, 5:47 PM"],["Luis Herrera","(816) 555-0120","Landing page","Brake inspection","Dec 23, 1:31 PM"],["Amara Cole","(913) 555-0111","Chat widget","Birthday cake, custom","Dec 22, 4:18 PM"],["Ben Ortiz","(816) 555-0109","Missed call","Clogged drain","Dec 22, 10:02 AM"],["Nia Freeman","(913) 555-0104","Landing page","Trial class booking","Dec 21, 2:44 PM"]];
+function enter(){if(u.value==='demo'&&p.value==='localflow2026'){gate.style.display='none';app.style.display='block';rows.innerHTML=leads.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}else{document.querySelector('.hint').textContent='Wrong login, try again'}}
+</script></body></html>

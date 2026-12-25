@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo · LocalFlow Front Desk</title>
+<style>
+:root{--cream:#f4efe6;--ink:#1c2b21;--green:#1f4d36;--gold:#c9a227;--paper:#fffdf8}
+*{margin:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:var(--cream);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:24px}
+a{color:var(--green)}
+h1{color:var(--green);margin-bottom:6px}
+.sub{color:#6b6353;margin-bottom:18px}
+.chat{background:var(--paper);border:1px solid #e2d9c8;border-radius:16px;height:520px;display:flex;flex-direction:column;overflow:hidden}
+.log{flex:1;overflow-y:auto;padding:18px}
+.msg{margin:10px 0;max-width:80%;padding:10px 14px;border-radius:14px;font-size:15px}
+.msg.bot{background:#eef3ee;color:#1c2b21}
+.msg.me{background:var(--green);color:#fff;margin-left:auto}
+.form{display:flex;border-top:1px solid #e2d9c8}
+.form input{flex:1;border:0;padding:14px;font-size:15px;font-family:inherit;background:transparent;outline:none}
+.form button{border:0;background:var(--green);color:#fff;padding:0 22px;font-family:Helvetica,Arial,sans-serif;cursor:pointer}
+.chips{padding:8px 18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #eee}
+.chip{background:#f0ead9;border:0;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:Helvetica,Arial,sans-serif}
+</style></head><body><div class="wrap">
+<p><a href="/">← LocalFlow</a></p>
+<h1>Live demo</h1>
+<p class="sub">This is what your customers see when they land on your site or text you back. Ask it anything, try booking a slot.</p>
+<div class="chat"><div class="log" id="log"></div>
+<div class="chips">
+<button class="chip" onclick="say('What are your hours?')">What are your hours?</button>
+<button class="chip" onclick="say('How much is a haircut?')">How much is a haircut?</button>
+<button class="chip" onclick="say('I want to book an appointment')">Book an appointment</button>
+</div>
+<div class="form"><input id="in" placeholder="Type a message…" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">Send</button></div>
+</div></div>
+<script>
+const log=document.getElementById('log');
+const slots=['Tue Dec 29, 10:00 AM','Tue Dec 29, 2:00 PM','Wed Dec 30, 9:30 AM','Wed Dec 30, 1:00 PM','Thu Dec 31, 11:00 AM'];
+let stage=0,lead={};
+function bubble(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function bot(t,delay=600){setTimeout(()=>bubble(t,'bot'),delay)}
+bubble('Hi! This is the automated front desk. Ask me anything about the business, or I can book you in. (This is a demo.)','bot');
+function say(t){document.getElementById('in').value=t;send()}
+function send(){const inp=document.getElementById('in');const t=inp.value.trim();if(!t)return;inp.value='';bubble(t,'me');reply(t)}
+function reply(t){const s=t.toLowerCase();
+if(stage===1){lead.name=t;stage=2;return bot(`Nice to meet you, ${t}. What's the best phone number to confirm your appointment?`)}
+if(stage===2){lead.phone=t;stage=3;return bot('Got it. Here are the next open times:\n'+slots.slice(0,3).join('\n')+'\nWhich works for you?')}
+if(stage===3){lead.slot=slots.find(s2=>t&&s2.toLowerCase().includes(s.replace(/[^a-z0-9: ]/g,'').split(' ').find(w=>w.length>2)))||slots[0];
+stage=0;
+return bot(`Booked: ${lead.slot}. A confirmation text goes to ${lead.phone||'your phone'}. Anything else?`)}
+if(s.includes('hour'))return bot('We are open Monday to Saturday, 9 AM to 6 PM. Walk-ins welcome before 4 PM.');
+if(s.includes('price')||s.includes('how much')||s.includes('cost'))return bot('Services start at $35. Exact quotes depend on what you need; you can get one in 30 seconds here.');
+if(s.includes('book')||s.includes('appointment')||s.includes('schedule')){stage=1;return bot('Happy to help. What name should I put it under?')}
+if(s.includes('location')||s.includes('where'))return bot('Downtown Kansas City. Exact directions come with your booking confirmation.');
+return bot("I'll pass that along and someone will follow up, or you can book right now, just say 'book an appointment'.")}
+</script></body></html>
